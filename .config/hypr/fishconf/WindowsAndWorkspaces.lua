@@ -71,10 +71,10 @@ hl.window_rule({
 })
 
 hl.window_rule({
-	name = "float-flameshot-pin",
+	name = "float-flameshot",
 	match = {
 		class = "flameshot",
-		title = "flameshot-pin",
+		title = "flameshot-pin|flameshot",
 	},
 	float = true,
 })

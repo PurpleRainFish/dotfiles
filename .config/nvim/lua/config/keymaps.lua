@@ -16,7 +16,7 @@ vim.keymap.set({ "n", "v" }, "L", "$")
 -- vim.keymap.set({ "n", "v" }, "<C-k>", "<C-w>k", { desc = "Go to Upper Window" })
 -- vim.keymap.set({ "n", "v" }, "<C-l>", "<C-w>l", { desc = "Go to Right Window" })
 
--- 用alt上下移动整行
+-- 用ctrl上下移动整行
 vim.keymap.set("n", "<C-j>", "<cmd>execute 'move .+' . v:count1<cr>==", { desc = "Move Down" })
 vim.keymap.set("n", "<C-k>", "<cmd>execute 'move .-' . (v:count1 + 1)<cr>==", { desc = "Move Up" })
 vim.keymap.set("i", "<C-j>", "<esc><cmd>m .+1<cr>==gi", { desc = "Move Down" })

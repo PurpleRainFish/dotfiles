@@ -8,7 +8,26 @@ prepend_keymap = [
     'g',
     'l',
   ], run = "cd ~/.local/", desc = "Cd to ~/.local/" },
-{ on  = "<C-n>", run = 'shell -- dragon-drop -a -x -i -T "$@"'},
-{ on  = "y", run = [ 'shell -- for path in %s; do echo "file://$path"; done | wl-copy -t text/uri-list', "yank" ],
+# { on  = "<C-n>", run = 'shell -- dragon-drop -a -x -i -T "$@"'},
+  { on  = "y", run = [ 'shell -- for path in %s; do echo "file://$path"; done | wl-copy -t text/uri-list', "yank" ],
   desc = "Yank selected files (copy) and send to system clipboard"},
+  { on = "<C-n>",run="shell -- ripdrag -x %s"},
+  { on   = "<C-t>",
+run  = '''shell --block --
+  ripdrag --target --and-exit | while IFS= read -r f; do cp -nRv -- "$f" .; done
+'''
+  }
 ]
+# # ── 拖出：把选中/悬停的文件变成可拖拽窗口 ──
+# [[mgr.prepend_keymap]]
+# on   = "<C-n>"
+# run  = "shell -- ripdrag -x %s"
+# desc = "拖出选中文件"
+#
+# # ── 拖入：开一个接收窗口，拖进来的文件复制到当前目录 ──
+# [[mgr.prepend_keymap]]
+# on   = "<C-t>"
+# run  = '''shell --block --
+#   ripdrag --target --and-exit | while IFS= read -r f; do cp -nRv -- "$f" .; done
+# '''
+# desc = "从外部拖入文件到当前目录"

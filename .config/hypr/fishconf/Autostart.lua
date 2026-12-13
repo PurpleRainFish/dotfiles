@@ -27,5 +27,6 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("sleep 5 && rclone mount remote: ~/OneDrive --vfs-cache-mode full")
 
 	-- display
-	hl.exec_cmd("~/.config/hypr/scripts/switch_display.sh")
+	-- hl.exec_cmd("~/.config/hypr/scripts/switch_display.sh")
+	hl.exec_cmd("echo 'Xft.dpi: 120' | xrdb -merge")
 end)

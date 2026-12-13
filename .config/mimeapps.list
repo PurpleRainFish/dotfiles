@@ -37,6 +37,8 @@ x-scheme-handler/lxmusic=lx-music-desktop.desktop
 x-scheme-handler/clash=flclash-url-handler.desktop
 x-scheme-handler/clashmeta=flclash-url-handler.desktop
 x-scheme-handler/flclash=flclash-url-handler.desktop
+x-scheme-handler/readest-onedrive=readest-handler.desktop
+x-scheme-handler/com.googleusercontent.apps.209390247301-ctpmep68ppfa56r1b8tr35e4qi4p60kq=readest-handler.desktop
 
 
 
