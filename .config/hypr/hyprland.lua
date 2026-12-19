@@ -62,6 +62,7 @@ require("./fishconf/Input.lua")
 ---------------------
 
 require("./fishconf/Keybindings.lua")
+require("./fishconf/wl-kbptr.lua")
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----

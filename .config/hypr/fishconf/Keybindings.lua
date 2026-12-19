@@ -1,6 +1,6 @@
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
-
 local altMod = "ALT" -- Sets "Windows" key as main modifier
+
 -----
 hl.bind("PRINT", hl.dsp.exec_cmd("flameshot gui"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("copyq toggle"))
@@ -9,6 +9,17 @@ hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("~/.config/hypr/scripts/switch_displa
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("zen-browser"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + F9", hl.dsp.exec_cmd("obs-cmd recording toggle"))
+hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("wl-kbptr -o modes=floating,click -o mode_floating.source=detect"))
+
+hl.bind(
+	mainMod .. " + 1",
+	hl.dsp.exec_cmd([[hyprctl eval 'hl.dispatch(hl.dsp.dpms({ monitor = all, action = "on" }))']])
+)
+
+hl.bind(
+	mainMod .. " + 2",
+	hl.dsp.exec_cmd([[hyprctl eval 'hl.dispatch(hl.dsp.dpms({ monitor = all, action = "off" }))']])
+)
 -----
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more

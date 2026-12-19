@@ -35,3 +35,5 @@ hl.env("XMODIFIERS", "@im=fcitx")
 hl.env("XDG_MENU_PREFIX", "arch-")
 
 -- hl.env("__GL_THREADED_OPTIMIZATIONS", "0")
+
+hl.env("SUDO_EDITOR", "nvim")
