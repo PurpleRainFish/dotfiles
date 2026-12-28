@@ -17,5 +17,8 @@
   "animations": true,
   "terminal": {
     "copy": "manual"
+  },
+  "tabs": {
+    "mode": "on"
   }
 }

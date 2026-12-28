@@ -17,7 +17,28 @@ local SCROLL_STEP = 10
 
 -- Auto-detection mode (requires a wl-kbptr build with `opencv`): screen areas are detected
 -- automatically, labelled and clicked directly, similar to Vimium in a browser.
-local KBPTR_AUTODETECT = "wl-kbptr -o modes=floating,click -o mode_floating.source=detect"
+local KBPTR_CMD = "wl-kbptr -o modes=floating,click -o mode_floating.source=detect"
+
+-- Stop every wl-kbptr instance and wait until the process is really gone, so the
+-- layer-shell keyboard grab is released before the next action.
+local KILL_KBPTR = [[
+pkill -TERM -x wl-kbptr 2>/dev/null || true
+for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+	pgrep -x wl-kbptr >/dev/null 2>&1 || break
+	sleep 0.05
+done
+pkill -KILL -x wl-kbptr 2>/dev/null || true
+]]
+
+-- If wl-kbptr is already running, cancel it instead of spawning another instance
+-- (multiple instances stack layer-shell grabs and leave the keyboard stuck).
+-- Otherwise start it and keep the exit status, so the cursor submap can re-enter
+-- only when wl-kbptr exits normally.
+local KBPTR_TOGGLE = "if pgrep -x wl-kbptr >/dev/null 2>&1; then\n"
+	.. KILL_KBPTR
+	.. "\nelse\n"
+	.. KBPTR_CMD
+	.. "\nfi"
 
 -- Remember the cursor settings that were active before entering the submap,
 -- so exiting restores your own configuration instead of hardcoding it.
@@ -147,10 +168,31 @@ local function startScrolling()
 	end
 end
 
+-- Stop any running wl-kbptr, restore the cursor settings saved on entry and
+-- leave the cursor submap. Safe to call even when wl-kbptr is not running.
+local function exitCursorMode()
+	stopTimers()
+	hl.dispatch(hl.dsp.exec_cmd(KILL_KBPTR))
+	if prevCursorSettings then
+		setCursorSettings(prevCursorSettings.timeout, prevCursorSettings.hide)
+		prevCursorSettings = nil
+	end
+	hl.dispatch(hl.dsp.submap("reset"))
+end
+
+-- Leave the submap so wl-kbptr receives the typed labels, then re-enter it
+-- once wl-kbptr exits normally. If wl-kbptr was already running, KBPTR_TOGGLE
+-- cancels it instead of spawning a second instance.
+local function startKbptrFromCursor()
+	stopTimers()
+	hl.dispatch(hl.dsp.submap("reset"))
+	hl.dispatch(hl.dsp.exec_cmd(KBPTR_TOGGLE .. [[ && hyprctl dispatch 'hl.dsp.submap("cursor")']]))
+end
+
 -- Entrypoint
 -- If you do not use cursor timeout or cursor:hide_on_key_press,
 -- you can drop the hl.config / hl.get_config calls.
-hl.bind(mainMod .. " + A", function()
+hl.bind(mainMod .. " + F", function()
 	prevCursorSettings = prevCursorSettings
 		or {
 			timeout = hl.get_config("cursor:inactive_timeout"),
@@ -160,15 +202,27 @@ hl.bind(mainMod .. " + A", function()
 	hl.dispatch(hl.dsp.submap("cursor"))
 end, { description = "Enter wl-kbptr cursor mode" })
 
+-- ALT + F is a toggle:
+--   * outside cursor mode: start wl-kbptr, or cancel the running instance
+--   * in cursor mode: launch wl-kbptr like `f`
+--   * while wl-kbptr is running from cursor mode: cancel it and leave cursor mode
+hl.bind("ALT + F", function()
+	if prevCursorSettings then
+		if inCursorMode() then
+			startKbptrFromCursor()
+		else
+			exitCursorMode()
+		end
+	else
+		hl.dispatch(hl.dsp.exec_cmd(KBPTR_TOGGLE))
+	end
+end, { description = "Toggle wl-kbptr auto-detect" })
+
 hl.define_submap("cursor", function()
 	-- Jump/click with wl-kbptr in auto-detection mode.
 	-- Leave the submap first so wl-kbptr receives the typed labels,
 	-- then re-enter it once wl-kbptr exits (same as the old `&&` chain).
-	hl.bind("f", function()
-		stopTimers()
-		hl.dispatch(hl.dsp.submap("reset"))
-		hl.dispatch(hl.dsp.exec_cmd(KBPTR_AUTODETECT .. [[ && hyprctl dispatch 'hl.dsp.submap("cursor")']]))
-	end, { description = "Jump/click with wl-kbptr (auto-detect)" })
+	hl.bind("f", startKbptrFromCursor, { description = "Jump/click with wl-kbptr (auto-detect)" })
 
 	-- Cursor movement, held keys keep moving (supports diagonals)
 	hl.bind("h", startMovement, { description = "Move cursor left" })
@@ -194,12 +248,5 @@ hl.define_submap("cursor", function()
 	-- Exit cursor submap and restore the previous cursor settings.
 	-- If Hyprland 0.57 refuses to match keys while SUPER is still held,
 	-- add { submap_universal = true } to the entry bind above.
-	hl.bind("escape", function()
-		stopTimers()
-		if prevCursorSettings then
-			setCursorSettings(prevCursorSettings.timeout, prevCursorSettings.hide)
-			prevCursorSettings = nil
-		end
-		hl.dispatch(hl.dsp.submap("reset"))
-	end, { description = "Exit wl-kbptr cursor mode" })
+	hl.bind("escape", exitCursorMode, { description = "Exit wl-kbptr cursor mode" })
 end)

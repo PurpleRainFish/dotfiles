@@ -9,7 +9,7 @@ hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("~/.config/hypr/scripts/switch_displa
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("zen-browser"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + F9", hl.dsp.exec_cmd("obs-cmd recording toggle"))
-hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("wl-kbptr -o modes=floating,click -o mode_floating.source=detect"))
+-- ALT + F is bound in wl-kbptr.lua together with the cursor submap logic.
 
 hl.bind(
 	mainMod .. " + 1",
