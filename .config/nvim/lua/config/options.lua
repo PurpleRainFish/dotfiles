@@ -21,6 +21,7 @@ vim.opt.smartindent = true
 vim.opt.wrap = false -- 折叠行
 
 vim.opt.smartcase = true -- 搜索时忽略大小写
+vim.opt.ignorecase = true
 
 vim.opt.scrolloff = 8 -- 光标距离上下边界8行
 vim.opt.sidescrolloff = 8 -- 光标距离低端边界8行

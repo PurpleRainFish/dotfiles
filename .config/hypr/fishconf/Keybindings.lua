@@ -37,7 +37,7 @@ hl.bind(altMod .. " + P", hl.dsp.window.pseudo())
 -- hl.bind(altMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(altMod .. " + C", hl.dsp.window.center())
 hl.bind(altMod .. " + CTRL + T", hl.dsp.focus({ window = "tiled" }))
-hl.bind(altMod .. " + CTRL + F", hl.dsp.focus({ window = "floating" }))
+-- hl.bind(altMod .. " + CTRL + F", hl.dsp.focus({ window = "floating" }))
 hl.bind(altMod .. " + W", hl.dsp.window.fullscreen())
 
 -- Move focus with mainMod + arrow keys

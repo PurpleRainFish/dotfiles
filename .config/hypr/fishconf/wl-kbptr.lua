@@ -34,11 +34,7 @@ pkill -KILL -x wl-kbptr 2>/dev/null || true
 -- (multiple instances stack layer-shell grabs and leave the keyboard stuck).
 -- Otherwise start it and keep the exit status, so the cursor submap can re-enter
 -- only when wl-kbptr exits normally.
-local KBPTR_TOGGLE = "if pgrep -x wl-kbptr >/dev/null 2>&1; then\n"
-	.. KILL_KBPTR
-	.. "\nelse\n"
-	.. KBPTR_CMD
-	.. "\nfi"
+local KBPTR_TOGGLE = "if pgrep -x wl-kbptr >/dev/null 2>&1; then\n" .. KILL_KBPTR .. "\nelse\n" .. KBPTR_CMD .. "\nfi"
 
 -- Remember the cursor settings that were active before entering the submap,
 -- so exiting restores your own configuration instead of hardcoding it.
@@ -206,7 +202,7 @@ end, { description = "Enter wl-kbptr cursor mode" })
 --   * outside cursor mode: start wl-kbptr, or cancel the running instance
 --   * in cursor mode: launch wl-kbptr like `f`
 --   * while wl-kbptr is running from cursor mode: cancel it and leave cursor mode
-hl.bind("ALT + F", function()
+hl.bind("CTRL + ALT + F", function()
 	if prevCursorSettings then
 		if inCursorMode() then
 			startKbptrFromCursor()

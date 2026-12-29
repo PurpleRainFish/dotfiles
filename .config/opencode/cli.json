@@ -20,5 +20,8 @@
   },
   "tabs": {
     "mode": "on"
+  },
+  "debug": {
+    "devtools": true
   }
 }

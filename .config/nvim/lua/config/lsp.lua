@@ -7,6 +7,16 @@ vim.lsp.enable("rust-analyzer") -- rust
 vim.lsp.enable("marksman") -- markdown
 vim.lsp.enable("bashls") -- bash
 
+-- diagnostic显示
+vim.diagnostic.config({
+	virtual_text = {
+		spacing = 4,
+		prefix = "◍ ",
+	},
+	severity_sort = true,
+	signs = false,
+})
+
 vim.api.nvim_create_autocmd("LspAttach", {
 	group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
 	callback = function(event)
@@ -15,16 +25,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		-- keymap
 		vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = event.buf, desc = "LSP:Goto Definition" })
 		vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { buffer = event.buf, desc = "LSP:Goto Declaration" })
-
-		-- diagnostic显示
-		vim.diagnostic.config({
-			virtual_text = {
-				spacing = 4,
-				prefix = "◍ ",
-			},
-			severity_sort = true,
-			signs = false,
-		})
 
 		-- 光标放置显示高亮
 		if

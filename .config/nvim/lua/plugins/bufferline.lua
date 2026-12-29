@@ -8,7 +8,7 @@ return {
 		{ "<leader>bp", "<cmd>BufferLineCyclePrev<cr>", desc = "Prev Buffer" },
 		{ "<leader>bn", "<cmd>BufferLineCycleNext<cr>", desc = "Next Buffer" },
 		{ "<Tab>", "<cmd>BufferLineCycleNext<cr>", desc = "Next Buffer" },
-		{ "<S-Tab>", "<cmd>BufferLineCycleNext<cr>", desc = "Next Buffer" },
+		{ "<S-Tab>", "<cmd>BufferLineCyclePrev<cr>", desc = "Next Buffer" },
 	},
 	opts = {
 		options = {
